@@ -1,0 +1,106 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+../tests/test_outputs.py FFFFF                                           [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_criterion_1_total_requests ________________________
+
+    def test_criterion_1_total_requests():
+        """Criterion 1: the report's total_requests value equals the number of requests in the log."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:10: AssertionError
+_________________________ test_criterion_2_unique_ips __________________________
+
+    def test_criterion_2_unique_ips():
+        """Criterion 2: the report's unique_ips value equals the number of distinct client IPs in the log."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:10: AssertionError
+__________________________ test_criterion_3_top_path ___________________________
+
+    def test_criterion_3_top_path():
+        """Criterion 3: the report's top_path value equals the most requested path in the log."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:10: AssertionError
+____________________________ test_criterion_4_keys _____________________________
+
+    def test_criterion_4_keys():
+        """Criterion 4: the report JSON object has exactly the required keys."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:10: AssertionError
+____________________ test_criterion_5_valid_json_and_values ____________________
+
+    def test_criterion_5_valid_json_and_values():
+        """Criterion 5: the report is valid JSON and its values match the input log exactly."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_total_requests - AssertionE...
+FAILED ../tests/test_outputs.py::test_criterion_2_unique_ips - AssertionError...
+FAILED ../tests/test_outputs.py::test_criterion_3_top_path - AssertionError: ...
+FAILED ../tests/test_outputs.py::test_criterion_4_keys - AssertionError: no r...
+FAILED ../tests/test_outputs.py::test_criterion_5_valid_json_and_values - Ass...
+============================== 5 failed in 0.04s ===============================

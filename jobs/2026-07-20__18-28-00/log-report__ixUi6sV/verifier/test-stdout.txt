@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 2 items
+
+../tests/test_outputs.py FF                                              [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_report_exists_and_is_valid_json _____________________
+
+    def test_report_exists_and_is_valid_json():
+        """Criterion 4: the report is a valid JSON object at /app/report.json."""
+        path = Path("/app/report.json")
+>       assert path.exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+_________________________ test_report_values_match_log _________________________
+
+    def test_report_values_match_log():
+        """Criteria 1, 2, and 3: the report values match the access log."""
+        expected = {
+            "total_requests": 6,
+            "unique_ips": 3,
+            "top_path": "/index.html",
+        }
+    
+>       with open("/app/report.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:26: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists_and_is_valid_json - Asser...
+FAILED ../tests/test_outputs.py::test_report_values_match_log - FileNotFoundE...
+============================== 2 failed in 0.03s ===============================
